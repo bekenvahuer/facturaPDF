@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura PDF (Cyber Style)</title>
+
+    <!-- jsPDF + autoTable -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #0aff9d;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 2px solid #00ff99;
+            border-radius: 12px;
+            box-shadow: 0 0 20px #00ff99;
+            background: rgba(10, 15, 15, 0.8);
+        }
+
+        h2 {
+            color: #0aff9d;
+            text-shadow: 0 0 8px #0aff9d;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            color: #0aff9d;
+            text-shadow: 0 0 4px #00ffbb;
+            margin-bottom: 5px;
+        }
+
+        input {
+            padding: 10px;
+            width: 100%;
+            background: #0e0e0e;
+            border: 2px solid #00ff99;
+            color: #0aff9d;
+            border-radius: 6px;
+            outline: none;
+            box-shadow: 0 0 10px #00ff99;
+            font-size: 14px;
+        }
+
+        input:focus {
+            box-shadow: 0 0 20px #00ffcc;
+            border-color: #00ffcc;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .boton {
+            padding: 12px 25px;
+            cursor: pointer;
+            background: linear-gradient(90deg, #00ff99, #00ffaa, #00ff99);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            text-shadow: 0 0 5px #fff;
+            box-shadow: 0 0 18px #00ffaa;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+        .boton:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #00ffdd;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .boton {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Factura General</h2>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="proveedor">Proveedor:</label>
+                <input id="proveedor" />
+            </div>
+
+            <div class="form-group">
+                <label for="cliente">Cliente:</label>
+                <input id="cliente" />
+            </div>
+
+            <div class="form-group">
+                <label for="nit">NIT:</label>
+                <input id="nit" />
+            </div>
+
+            <div class="form-group">
+                <label for="direccion">Dirección:</label>
+                <input id="direccion" />
+            </div>
+
+            <div class="form-group">
+                <label for="ciudad">Ciudad:</label>
+                <input id="ciudad" />
+            </div>
+
+            <div class="form-group">
+                <label for="correo">Correo:</label>
+                <input id="correo" />
+            </div>
+
+            <div class="form-group">
+                <label for="ref">Referencia:</label>
+                <input id="ref" />
+            </div>
+
+            <div class="form-group">
+                <label for="desc">Descripción:</label>
+                <input id="desc" />
+            </div>
+
+            <div class="form-group">
+                <label for="cant">Cantidad:</label>
+                <input id="cant" type="number" />
+            </div>
+
+            <div class="form-group">
+                <label for="vunit">Valor Unitario:</label>
+                <input id="vunit" type="number" />
+            </div>
+
+            <div class="form-group full-width">
+                <label for="forma">Forma de Pago:</label>
+                <input id="forma" />
+            </div>
+
+            <div class="form-group full-width">
+                <label for="medio">Medio de Pago:</label>
+                <input id="medio" />
+            </div>
+
+            <div class="form-group full-width">
+                <label for="letras">Valor en Letras:</label>
+                <input id="letras" />
+            </div>
+
+            <div class="form-group full-width">
+                <label for="obs">Observaciones:</label>
+                <input id="obs" />
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button class="boton" onclick="generarPDF()">GENERAR FACTURA PDF</button>
+        </div>
+    </div>
+
+    <script>
+        function generarPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // -------- ENCABEZADO --------
+            doc.setFontSize(18);
+            doc.text((proveedor.value || "Proveedor no identificado"), 10, 15);
+
+            doc.setFontSize(12);
+            doc.text("Cliente: " + cliente.value, 10, 30);
+            doc.text("NIT: " + nit.value, 10, 38);
+            doc.text("Dirección: " + direccion.value, 10, 46);
+            doc.text("Ciudad: " + ciudad.value, 10, 54);
+            doc.text("Correo: " + correo.value, 10, 62);
+
+            // -------- TABLA PRODUCTO --------
+            const cantidad = Number(cant.value);
+            const unitario = Number(vunit.value);
+            const total = cantidad * unitario;
+            const iva = total * 0.19;
+            const totalFinal = total + iva;
+
+            doc.autoTable({
+                startY: 75,
+                head: [["Item", "Referencia", "Descripción", "Unid", "Cant", "V. Unit", "Valor Total"]],
+                body: [[
+                    "1",
+                    ref.value,
+                    desc.value,
+                    "UND",
+                    cantidad,
+                    unitario.toLocaleString(),
+                    total.toLocaleString()
+                ]],
+                headStyles: { fillColor: [0, 255, 153] },
+                styles: { fontSize: 10 }
+            });
+
+            let y = doc.autoTable.previous.finalY + 10;
+
+            // -------- TOTALES --------
+            doc.text("Total Bruto: " + total.toLocaleString(), 140, y);
+            y += 8;
+            doc.text("IVA (19%): " + iva.toLocaleString(), 140, y);
+            y += 8;
+
+            doc.setFontSize(14);
+            doc.text("TOTAL A PAGAR: " + totalFinal.toLocaleString(), 140, y);
+
+            // -------- EXTRA --------
+            y += 15;
+            doc.setFontSize(12);
+
+            doc.text("FORMA DE PAGO:", 10, y);
+            doc.text(forma.value, 60, y);
+
+            y += 8;
+            doc.text("MEDIO DE PAGO:", 10, y);
+            doc.text(medio.value, 60, y);
+
+            y += 8;
+            doc.text("VALOR EN LETRAS:", 10, y);
+            doc.text(letras.value, 60, y);
+
+            y += 8;
+            doc.text("OBSERVACIONES:", 10, y);
+            doc.text(obs.value, 60, y);
+
+            doc.save("Factura_Neon.pdf");
+        }
+    </script>
+
+</body>
+
+</html>
